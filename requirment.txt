@@ -1,0 +1,6 @@
+    fastapi==0.112.0
+    uvicorn==0.23.0
+    pydantic==2.7.0
+    langchain==1.0.0  # replace with actual version
+    groq-api-client==x.x.x
+    python-dotenv==1.0.0

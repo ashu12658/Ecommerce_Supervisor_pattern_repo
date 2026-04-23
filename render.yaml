@@ -1,0 +1,15 @@
+# .render.yaml
+services:
+  - type: web
+    name: ecommerce-supervisor-agent
+    env: python
+    plan: free  # free or starter, production ke liye paid plan
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "uvicorn main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+        fromSecret: GROQ_API_KEY  # Render secret
+    autoDeploy: true
+    pullRequestPreviewsEnabled: true
+    branch: main
